@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I LOVE YOU</title>
+    <style>/*进行样式初始化*/
+        *{
+            margin: 0;
+            padding: 0;
+            text-decoration: none;/*清除超链接下划线*/
+            list-style: none;/*清除超链接的点*/
+        }
+        .main{
+            width: 100%;/*整个网页的宽度*/
+            margin: auto;/*整个网页居中显示*/
+        }
+        .header,.nav,.contaiber,.hooter{
+            float: left;/*让头，菜单，主体，底。四个盒子都要左浮动*/
+            width: 100%;/*让头，菜单，主体，底。四个盒子都要满浏览器显示*/
+            /*box-sizing: border-box;/*约束四个盒子的padding内边距*/
+        }
+        .header{
+            background: #dc2d2d;
+            /*padding: 0px 20px 20px;/*盒子四边内边距*/
+            /*text-align: center;/*文字居中*/
+        }
+        .nav{
+            background:black;
+            left: 0;/*网页导航栏位于最底部-确保导航栏从左到右完全撑满*/
+            width: 100%;/*网页导航栏位于最底部-确保导航栏从左到右完全撑满*/
+            line-height: 30px;/*让文本垂直居中*/
+            text-align: center;/*让文本水平居中*/ 
+        }
+        .nav li{
+            float: left;/*通过左浮动，让列表变成横排*/
+            width: 25%;       
+        }   
+        .nav a{
+            color: white;/*字体*/
+            padding: 9px 25%;/*a超链接标签块的上下内边距为10，左右内边距为20*/
+            display: inline-block;/*让a超链接标签以块的形式显示*/
+        }
+        .nav a:hover{
+            background: white;/*鼠标悬停导航项时的背景颜色*/
+            color: red;/*鼠标悬停导航项时的文字颜色*/
+        }
+        .contaiber{
+           margin: 0;
+           height: 100vh;
+           background: #ffe6f2;
+           overflow: hidden;
+           font-family: 'Arial', sans-serif;
+        }
+        .container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+        .heart {
+            font-size: 100px;
+            animation: pulse 1.2s infinite;
+            color: #ff3366;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        .heart-fall {
+            position: absolute;
+            animation: fall linear forwards;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        .hooter{/*网页底部设置*/
+            vertical-align: bottom; /* 底部对齐 */
+            font-size: 6.6pt;
+            padding: 5px;
+            background: #ffe6f2;
+            text-align: left;
+            position: fixed;/*网页底部盒子，位于网页最底部-让元素脱离文档流，相对于视窗定位*/
+            bottom: 0;/*网页底部盒子，位于网页最底部-贴住视窗最底部*/
+        }
+        .qp{
+            float: right;
+            margin: 0px 15px 0px 0px;/*块的外边距:上 右 下 左*/
+            padding: 2px 20px;
+            border-radius: 10px 10px 10px 10px;
+            background: #ffe6f2;
+        }
+    </style>
+</head>
+<body>
+    <div class="main">
+        <div class="header">
+            <h1>I LOVE YOU</h1>
+            <p>我爱你</p>
+        </div>
+        <div class="nav">
+                <li><a href="#">首页</a></li>
+                <li><a href="#">相遇</a></li>
+                <li><a href="#">恋爱</a></li>
+                <li><a href="#">结婚</a></li>
+        </div>
+        <div class="contaiber"> 
+            <div class="hearts"></div>
+            <div class="container">
+            <div class="heart">❤️</div>
+            </div>
+            <script>
+                function createHeart(x, y) {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '❤️';
+                    heart.className = 'heart-fall';
+                    heart.style.left = x + 'px';
+                    heart.style.top = y + 'px';
+                    heart.style.fontSize = Math.random() * 30 + 20 + 'px';
+                    heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+                    document.querySelector('.hearts').appendChild(heart);
+                    setTimeout(() => heart.remove(), 5000);
+                }
+                document.addEventListener('click', (e) => {
+                    createHeart(e.clientX, e.clientY);
+                });
+                setInterval(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = -50;
+                    createHeart(x, y);
+                }, 300);
+            </script>
+        </div>
+        <div class="hooter">
+                <button  class="qp" id="fullscreenButton">进入全屏</button>
+            <script>
+                document.getElementById('fullscreenButton').addEventListener('click', () => {
+                const elem = document.documentElement;
+
+                if (!document.fullscreenElement) {
+                    // 进入全屏模式
+                    elem.requestFullscreen().catch(err => {
+                        console.error(`Error attempting to enable full-screen mode:  $ {err.message} ( $ {err.name})`);
+                    });
+                    document.getElementById('fullscreenButton').textContent = '退出全屏';
+                }
+
+                else {
+                    // 退出全屏模式
+                    document.exitFullscreen().catch(err => {
+                        console.error(`Error attempting to exit full-screen mode:  $ {err.message} ( $ {err.name})`);
+                    });
+                    document.getElementById('fullscreenButton').textContent = '进入全屏';
+                }
+                });
+
+                // 监听全屏变化事件
+                document.addEventListener('fullscreenchange', () => {
+                if (!document.fullscreenElement) {
+                    document.getElementById('fullscreenButton').textContent = '进入全屏';
+                }
+                });
+            </script>
+                <h1>❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️</h1>
+        </div>
+    </div>
+
+</body>
+</html>
